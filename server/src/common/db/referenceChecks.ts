@@ -5,6 +5,7 @@ import { WebsiteSettings } from '../../modules/settings/settings.model';
 import { Inquiry } from '../../modules/inquiries/inquiry.model';
 import { Testimonial } from '../../modules/testimonials/testimonial.model';
 import { Client } from '../../modules/clients/client.model';
+import { PageContent } from '../../modules/pages/page.model';
 import { registerReferenceCheck } from './referenceRegistry';
 
 /**
@@ -212,3 +213,26 @@ registerReferenceCheck({
     }));
   },
 });
+
+// Page content holds section images, gallery images, process icons, team photos
+// and the page share image, so each of those guards its own media record.
+for (const field of [
+  'sections.backgroundImage',
+  'sections.images',
+  'sections.items.icon',
+  'teamMembers.photo',
+  'seo.ogImage',
+] as const) {
+  registerReferenceCheck({
+    targetModel: 'Media',
+    sourceModel: 'PageContent',
+    field,
+    find: async (mediaId) => {
+      const documents = await PageContent.find({ [field]: mediaId }).select('key').lean();
+      return documents.map((document) => ({
+        documentId: String(document._id),
+        label: `Page content (${document.key})`,
+      }));
+    },
+  });
+}

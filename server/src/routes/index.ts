@@ -9,6 +9,8 @@ import { publicSettingsRouter } from '../modules/settings/settings.routes';
 import { publicInquiryRouter } from '../modules/inquiries/inquiry.routes';
 import { publicTestimonialRouter } from '../modules/testimonials/testimonial.routes';
 import { publicClientRouter } from '../modules/clients/client.routes';
+import { publicPageRouter } from '../modules/pages/page.routes';
+import { publicSitemapRouter } from '../modules/seo/sitemap.routes';
 import { adminRouter } from './admin.routes';
 
 /**
@@ -31,5 +33,7 @@ apiRouter.use('/settings/public', publicSettingsRouter);
 apiRouter.use('/inquiries', publicInquiryRouter);
 apiRouter.use('/testimonials', publicTestimonialRouter);
 apiRouter.use('/clients', publicClientRouter);
+apiRouter.use('/content', publicPageRouter);
+apiRouter.use('/sitemap-entries', publicSitemapRouter);
 
 apiRouter.use('/admin', adminRouter);
