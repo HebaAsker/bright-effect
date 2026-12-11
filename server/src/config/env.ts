@@ -37,6 +37,8 @@ const envSchema = z.object({
   CLOUDINARY_API_SECRET: z.string().optional(),
   CLOUDINARY_FOLDER: z.string().default('bright-effect'),
   MAX_UPLOAD_MB: z.coerce.number().int().positive().default(10),
+  // Salt for the hashed IP kept on inquiries; it is never the address itself.
+  IP_HASH_SALT: z.string().min(1).default('bright-effect'),
   RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),

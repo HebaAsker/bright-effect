@@ -2,6 +2,7 @@ import { Category } from '../../modules/categories/category.model';
 import { Service } from '../../modules/services/service.model';
 import { Project } from '../../modules/projects/project.model';
 import { WebsiteSettings } from '../../modules/settings/settings.model';
+import { Inquiry } from '../../modules/inquiries/inquiry.model';
 import { registerReferenceCheck } from './referenceRegistry';
 
 /**
@@ -154,6 +155,32 @@ registerReferenceCheck({
     return documents.map((document) => ({
       documentId: String(document._id),
       label: 'Website settings (default share image)',
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Service',
+  sourceModel: 'Inquiry',
+  field: 'service',
+  find: async (serviceId) => {
+    const documents = await Inquiry.find({ service: serviceId }).select('fullName').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: `Inquiry from ${document.fullName}`,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Media',
+  sourceModel: 'Inquiry',
+  field: 'attachment',
+  find: async (mediaId) => {
+    const documents = await Inquiry.find({ attachment: mediaId }).select('fullName').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: `Inquiry from ${document.fullName}`,
     }));
   },
 });

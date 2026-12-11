@@ -7,6 +7,7 @@ import { adminCategoryRouter } from '../modules/categories/category.routes';
 import { adminServiceRouter } from '../modules/services/service.routes';
 import { adminProjectRouter } from '../modules/projects/project.routes';
 import { adminSettingsRouter } from '../modules/settings/settings.routes';
+import { adminInquiryRouter } from '../modules/inquiries/inquiry.routes';
 
 /**
  * Everything under /api/v1/admin. Authentication, the role gate and the CSRF
@@ -21,3 +22,4 @@ adminRouter.use('/categories', adminCategoryRouter);
 adminRouter.use('/services', adminServiceRouter);
 adminRouter.use('/projects', adminProjectRouter);
 adminRouter.use('/settings', adminSettingsRouter);
+adminRouter.use('/inquiries', adminInquiryRouter);
