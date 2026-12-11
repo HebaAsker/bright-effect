@@ -6,6 +6,7 @@ import { buildPaginationMeta, toSkip } from '../../common/utils/pagination';
 import { sanitizeLocalizedRichText } from '../../common/utils/richText';
 import { assertPublishable, type Locale } from '../../common/utils/localization';
 import { Category } from '../categories/category.model';
+import { Client } from '../clients/client.model';
 import { Service } from '../services/service.model';
 import { listMediaSummaries } from '../media/media.service';
 import type { MediaSummary } from '../media/media.types';
@@ -53,6 +54,16 @@ async function requireServices(ids: string[]): Promise<void> {
   if (found !== new Set(ids).size) {
     throw AppError.validation('One or more services do not exist', {
       fieldErrors: { serviceIds: ['Choose services that still exist'] },
+    });
+  }
+}
+
+async function requireClient(clientId: string | null | undefined): Promise<void> {
+  if (!clientId) return;
+  const exists = await Client.countDocuments({ _id: clientId });
+  if (exists === 0) {
+    throw AppError.validation('The selected client does not exist', {
+      fieldErrors: { clientId: ['Choose a client that still exists'] },
     });
   }
 }
@@ -178,6 +189,12 @@ export async function getPublicProjectBySlug(slug: string, locale: Locale) {
   const categories = await categoriesByRef(project.categories.map(String));
   const services = await servicesByRef(project.services.map(String));
 
+  // A client is named only when its record is active; otherwise the free-text
+  // name the administrator entered is used, so an unpublished client is hidden.
+  const clientRecord = project.client
+    ? await Client.findOne({ _id: project.client, isActive: true }).select('name').lean()
+    : null;
+
   const related = await Project.find({
     _id: { $ne: project._id },
     status: 'published',
@@ -207,6 +224,9 @@ export async function getPublicProjectBySlug(slug: string, locale: Locale) {
       .map((id) => services.get(id.toString()))
       .filter((item): item is ServiceRef => Boolean(item)),
     project.seo?.ogImage ? images.get(project.seo.ogImage.toString()) ?? null : null,
+    clientRecord
+      ? { ar: clientRecord.name?.ar ?? '', en: clientRecord.name?.en ?? '' }
+      : project.clientName ?? null,
     related.map((item) =>
       toProjectCard(item, locale, images.get(item.coverImage.toString()) ?? null),
     ),
@@ -259,6 +279,7 @@ export async function getProjectById(id: string): Promise<ProjectDocument> {
 export async function createProject(input: CreateProjectBody): Promise<ProjectDocument> {
   await requireCategories(input.categoryIds);
   await requireServices(input.serviceIds);
+  await requireClient(input.clientId);
   await requireMedia([input.coverImageId, ...input.galleryIds], 'coverImageId');
   if (input.seo?.ogImageId) await requireMedia([input.seo.ogImageId], 'seo.ogImageId');
 
@@ -305,6 +326,7 @@ export async function updateProject(
 
   if (input.categoryIds) await requireCategories(input.categoryIds);
   if (input.serviceIds) await requireServices(input.serviceIds);
+  if (input.clientId) await requireClient(input.clientId);
   if (input.coverImageId) await requireMedia([input.coverImageId], 'coverImageId');
   if (input.galleryIds) await requireMedia(input.galleryIds, 'galleryIds');
   if (input.seo?.ogImageId) await requireMedia([input.seo.ogImageId], 'seo.ogImageId');

@@ -60,6 +60,7 @@ export function toPublicProjectDetail(
   gallery: MediaSummary[],
   services: ServiceRef[],
   ogImage: MediaSummary | null,
+  clientName: { ar?: string; en?: string } | null,
   relatedProjects: ProjectCard[],
 ): ProjectPublicDetail {
   return {
@@ -68,9 +69,7 @@ export function toPublicProjectDetail(
     gallery,
     // A client is named only when the record itself can be published; otherwise
     // the project falls back to the free-text name the administrator entered.
-    client: project.clientName
-      ? { name: pickLocalized(project.clientName, locale) }
-      : null,
+    client: clientName ? { name: pickLocalized(clientName, locale) } : null,
     services: services.map((service) => ({
       slug: service.slug,
       title: pickLocalized(service.title, locale),
