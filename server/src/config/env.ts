@@ -29,6 +29,14 @@ const envSchema = z.object({
     .enum(['true', 'false'])
     .optional()
     .transform((value) => (value === undefined ? undefined : value === 'true')),
+  STORAGE_PROVIDER: z.enum(['local', 'cloudinary']).default('local'),
+  MEDIA_LOCAL_DIR: z.string().default('tmp/uploads'),
+  MEDIA_PUBLIC_BASE_URL: z.string().default('http://localhost:4000'),
+  CLOUDINARY_CLOUD_NAME: z.string().optional(),
+  CLOUDINARY_API_KEY: z.string().optional(),
+  CLOUDINARY_API_SECRET: z.string().optional(),
+  CLOUDINARY_FOLDER: z.string().default('bright-effect'),
+  MAX_UPLOAD_MB: z.coerce.number().int().positive().default(10),
   RATE_LIMIT_WINDOW_MINUTES: z.coerce.number().int().positive().default(15),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),

@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { authenticate } from '../common/middleware/authenticate';
+import { authorize } from '../common/middleware/authorize';
+import { requireCsrf } from '../common/middleware/csrf';
+import { adminMediaRouter } from '../modules/media/media.routes';
+
+/**
+ * Everything under /api/v1/admin. Authentication, the role gate and the CSRF
+ * check are applied once here, so no admin router can be mounted without them.
+ */
+export const adminRouter: Router = Router();
+
+adminRouter.use(authenticate, authorize('admin'), requireCsrf);
+
+adminRouter.use('/media', adminMediaRouter);

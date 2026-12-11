@@ -68,6 +68,28 @@ function fromMongoError(error: {
   return null;
 }
 
+/** Multer reports its own errors; map them so upload failures stay consistent. */
+function fromMulterError(error: { name?: string; code?: string }): NormalizedError | null {
+  if (error.name !== 'MulterError') return null;
+
+  if (error.code === 'LIMIT_FILE_SIZE') {
+    return {
+      code: 'PAYLOAD_TOO_LARGE',
+      status: 413,
+      message: 'The file is larger than the allowed limit',
+      unexpected: false,
+    };
+  }
+
+  return {
+    code: 'VALIDATION_ERROR',
+    status: 422,
+    message: 'The uploaded file was rejected',
+    details: { uploadCode: error.code },
+    unexpected: false,
+  };
+}
+
 function normalize(error: unknown): NormalizedError {
   if (error instanceof AppError) {
     return {
@@ -84,6 +106,11 @@ function normalize(error: unknown): NormalizedError {
   }
 
   if (error && typeof error === 'object') {
+    const multerError = fromMulterError(error as { name?: string; code?: string });
+    if (multerError) {
+      return multerError;
+    }
+
     const mongoError = fromMongoError(
       error as { name?: string; code?: number; keyValue?: unknown },
     );

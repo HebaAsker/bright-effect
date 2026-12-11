@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { healthRouter } from '../modules/health/health.routes';
 import { authRouter } from '../modules/auth/auth.routes';
+import { serveLocalMediaFile } from '../modules/media/media.controller';
+import { adminRouter } from './admin.routes';
 
 /**
  * Public API surface, version 1. Feature routers are mounted here as the
@@ -10,3 +12,9 @@ export const apiRouter: Router = Router();
 
 apiRouter.use('/health', healthRouter);
 apiRouter.use('/auth', authRouter);
+
+// Files written by the development storage provider. With Cloudinary this route
+// simply answers 404, because nothing is stored locally.
+apiRouter.get(/^\/media\/file\/(.+)$/, serveLocalMediaFile);
+
+apiRouter.use('/admin', adminRouter);
