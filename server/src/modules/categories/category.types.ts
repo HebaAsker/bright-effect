@@ -6,6 +6,7 @@ export interface CategoryPublicDto {
   name: string | null;
   description: string | null;
   image: { id: string; url: string; alt: string | null } | null;
+  serviceCount: number;
   order: number;
 }
 

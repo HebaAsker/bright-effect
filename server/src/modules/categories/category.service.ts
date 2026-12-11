@@ -7,6 +7,7 @@ import { Category, type CategoryDocument } from './category.model';
 import type { CategoryListFilters } from './category.types';
 import type { CreateCategoryBody, ReorderBody, UpdateCategoryBody } from './category.validation';
 import { listMediaSummaries } from '../media/media.service';
+import { Service } from '../services/service.model';
 import { toAdminCategory, toPublicCategory } from './category.mapper';
 
 async function slugExists(slug: string, exceptId?: string): Promise<boolean> {
@@ -39,9 +40,21 @@ export async function listPublicCategories(filters: CategoryListFilters) {
     categories.map((category) => category.image?.toString()).filter((id): id is string => Boolean(id)),
   );
 
+  // Active services per category, in one aggregation instead of a query per row.
+  const counts = await Service.aggregate<{ _id: Types.ObjectId; count: number }>([
+    { $match: { isActive: true, category: { $in: categories.map((category) => category._id) } } },
+    { $group: { _id: '$category', count: { $sum: 1 } } },
+  ]);
+  const countsByCategory = new Map(counts.map((row) => [String(row._id), row.count]));
+
   return {
     items: categories.map((category) =>
-      toPublicCategory(category, filters.locale, images.get(category.image?.toString() ?? '') ?? null),
+      toPublicCategory(
+        category,
+        filters.locale,
+        images.get(category.image?.toString() ?? '') ?? null,
+        countsByCategory.get(category._id.toString()) ?? 0,
+      ),
     ),
     meta: buildPaginationMeta(filters, total),
   };

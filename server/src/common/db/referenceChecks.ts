@@ -1,4 +1,5 @@
 import { Category } from '../../modules/categories/category.model';
+import { Service } from '../../modules/services/service.model';
 import { registerReferenceCheck } from './referenceRegistry';
 
 /**
@@ -15,6 +16,45 @@ registerReferenceCheck({
     return documents.map((document) => ({
       documentId: String(document._id),
       label: document.name?.ar || document.name?.en || document.slug,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Category',
+  sourceModel: 'Service',
+  field: 'category',
+  find: async (categoryId) => {
+    const documents = await Service.find({ category: categoryId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Media',
+  sourceModel: 'Service',
+  field: 'coverImage',
+  find: async (mediaId) => {
+    const documents = await Service.find({ coverImage: mediaId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Media',
+  sourceModel: 'Service',
+  field: 'gallery',
+  find: async (mediaId) => {
+    const documents = await Service.find({ gallery: mediaId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
     }));
   },
 });

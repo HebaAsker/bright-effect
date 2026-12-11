@@ -4,6 +4,7 @@ import { authorize } from '../common/middleware/authorize';
 import { requireCsrf } from '../common/middleware/csrf';
 import { adminMediaRouter } from '../modules/media/media.routes';
 import { adminCategoryRouter } from '../modules/categories/category.routes';
+import { adminServiceRouter } from '../modules/services/service.routes';
 
 /**
  * Everything under /api/v1/admin. Authentication, the role gate and the CSRF
@@ -15,3 +16,4 @@ adminRouter.use(authenticate, authorize('admin'), requireCsrf);
 
 adminRouter.use('/media', adminMediaRouter);
 adminRouter.use('/categories', adminCategoryRouter);
+adminRouter.use('/services', adminServiceRouter);

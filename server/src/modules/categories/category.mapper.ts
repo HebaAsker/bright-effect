@@ -8,6 +8,7 @@ export function toPublicCategory(
   category: CategoryDocument,
   locale: Locale,
   image: MediaSummary | null,
+  serviceCount: number,
 ): CategoryPublicDto {
   return {
     id: category._id.toString(),
@@ -15,6 +16,7 @@ export function toPublicCategory(
     name: pickLocalized(category.name, locale),
     description: pickLocalized(category.description ?? null, locale),
     image,
+    serviceCount,
     order: category.order,
   };
 }
