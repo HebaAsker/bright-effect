@@ -1,5 +1,6 @@
 import type { Locale } from '../../common/utils/localization';
 import type { MediaSummary } from '../media/media.types';
+import type { ProjectCard } from '../projects/project.types';
 
 export interface ServicePublicListItem {
   id: string;
@@ -19,12 +20,7 @@ export interface ServicePublicDetail extends ServicePublicListItem {
     description: string | null;
     ogImage: MediaSummary | null;
   } | null;
-  relatedProjects: Array<{
-    id: string;
-    slug: string;
-    title: string;
-    coverImage: MediaSummary | null;
-  }>;
+  relatedProjects: ProjectCard[];
 }
 
 export interface ServiceAdminDto {

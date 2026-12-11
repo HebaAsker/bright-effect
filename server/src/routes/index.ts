@@ -4,6 +4,7 @@ import { authRouter } from '../modules/auth/auth.routes';
 import { serveLocalMediaFile } from '../modules/media/media.controller';
 import { publicCategoryRouter } from '../modules/categories/category.routes';
 import { publicServiceRouter } from '../modules/services/service.routes';
+import { publicProjectRouter } from '../modules/projects/project.routes';
 import { adminRouter } from './admin.routes';
 
 /**
@@ -21,5 +22,6 @@ apiRouter.get(/^\/media\/file\/(.+)$/, serveLocalMediaFile);
 
 apiRouter.use('/categories', publicCategoryRouter);
 apiRouter.use('/services', publicServiceRouter);
+apiRouter.use('/projects', publicProjectRouter);
 
 apiRouter.use('/admin', adminRouter);

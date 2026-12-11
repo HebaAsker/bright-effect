@@ -4,9 +4,10 @@ import { findReferences } from '../../common/db/referenceRegistry';
 import { buildUniqueSlug } from '../../common/utils/slug';
 import { buildPaginationMeta, toSkip } from '../../common/utils/pagination';
 import { sanitizeLocalizedRichText } from '../../common/utils/richText';
-import type { Locale } from '../../common/utils/localization';
+import { pickLocalized, type Locale } from '../../common/utils/localization';
 import { Category } from '../categories/category.model';
 import { listMediaSummaries } from '../media/media.service';
+import { Project } from '../projects/project.model';
 import type { MediaSummary } from '../media/media.types';
 import { Service, type ServiceDocument } from './service.model';
 import {
@@ -118,12 +119,20 @@ export async function getPublicServiceBySlug(slug: string, locale: Locale) {
   const service = await Service.findOne({ slug, isActive: true });
   if (!service) throw AppError.notFound('This service is not available');
 
+  const relatedProjects = await Project.find({
+    _id: { $in: service.relatedProjects },
+    status: 'published',
+  })
+    .sort({ publishedAt: -1 })
+    .limit(6);
+
   const [categories, images] = await Promise.all([
     categoriesByIds([service.category.toString()]),
     listMediaSummaries([
       service.coverImage.toString(),
       ...service.gallery.map((id) => id.toString()),
       ...(service.seo?.ogImage ? [service.seo.ogImage.toString()] : []),
+      ...relatedProjects.map((project) => project.coverImage.toString()),
     ]),
   ]);
 
@@ -138,6 +147,12 @@ export async function getPublicServiceBySlug(slug: string, locale: Locale) {
     images.get(service.coverImage.toString()) ?? null,
     gallery,
     service.seo?.ogImage ? images.get(service.seo.ogImage.toString()) ?? null : null,
+    relatedProjects.map((project) => ({
+      id: project._id.toString(),
+      slug: project.slug,
+      title: pickLocalized(project.title, locale) ?? '',
+      coverImage: images.get(project.coverImage.toString()) ?? null,
+    })),
   );
 }
 

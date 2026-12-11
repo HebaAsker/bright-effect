@@ -1,4 +1,5 @@
 import type { LocalizedValue } from '../db/localizedSchemas';
+import { AppError } from '../errors/AppError';
 
 export type Locale = 'ar' | 'en';
 
@@ -20,4 +21,24 @@ export function listMissingTranslations(
   return Object.entries(fields)
     .filter(([, value]) => !isLocalizedComplete(value))
     .map(([name]) => name);
+}
+
+/**
+ * Publishing needs both languages. Drafts are exempt, so the administrator can
+ * save a half-translated record and finish it later.
+ */
+export function assertPublishable(
+  status: string | undefined,
+  fields: Record<string, LocalizedValue | null | undefined>,
+): void {
+  if (status !== 'published') return;
+
+  const missing = listMissingTranslations(fields);
+  if (missing.length > 0) {
+    throw new AppError(
+      'VALIDATION_ERROR',
+      'Published content needs both Arabic and English',
+      { missingTranslations: missing },
+    );
+  }
 }

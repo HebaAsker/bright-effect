@@ -1,5 +1,6 @@
 import { Category } from '../../modules/categories/category.model';
 import { Service } from '../../modules/services/service.model';
+import { Project } from '../../modules/projects/project.model';
 import { registerReferenceCheck } from './referenceRegistry';
 
 /**
@@ -52,6 +53,71 @@ registerReferenceCheck({
   field: 'gallery',
   find: async (mediaId) => {
     const documents = await Service.find({ gallery: mediaId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Project',
+  sourceModel: 'Service',
+  field: 'relatedProjects',
+  find: async (projectId) => {
+    const documents = await Service.find({ relatedProjects: projectId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Category',
+  sourceModel: 'Project',
+  field: 'categories',
+  find: async (categoryId) => {
+    const documents = await Project.find({ categories: categoryId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Service',
+  sourceModel: 'Project',
+  field: 'services',
+  find: async (serviceId) => {
+    const documents = await Project.find({ services: serviceId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Media',
+  sourceModel: 'Project',
+  field: 'coverImage',
+  find: async (mediaId) => {
+    const documents = await Project.find({ coverImage: mediaId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Media',
+  sourceModel: 'Project',
+  field: 'gallery',
+  find: async (mediaId) => {
+    const documents = await Project.find({ gallery: mediaId }).select('title slug').lean();
     return documents.map((document) => ({
       documentId: String(document._id),
       label: document.title?.ar || document.title?.en || document.slug,

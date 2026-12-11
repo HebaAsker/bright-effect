@@ -1,6 +1,11 @@
 import type { MediaSummary } from '../media/media.types';
 import type { ServiceDocument } from './service.model';
-import type { ServiceAdminDto, ServicePublicDetail, ServicePublicListItem } from './service.types';
+import type {
+  ServiceAdminDto,
+  ServicePublicDetail,
+  ServicePublicListItem,
+} from './service.types';
+import type { ProjectCard } from '../projects/project.types';
 import { pickLocalized, type Locale } from '../../common/utils/localization';
 
 export interface CategoryRef {
@@ -35,6 +40,7 @@ export function toPublicServiceDetail(
   coverImage: MediaSummary | null,
   gallery: MediaSummary[],
   ogImage: MediaSummary | null,
+  relatedProjects: ProjectCard[],
 ): ServicePublicDetail {
   return {
     ...toPublicServiceListItem(service, locale, category, coverImage),
@@ -47,8 +53,7 @@ export function toPublicServiceDetail(
           ogImage,
         }
       : null,
-    // Related projects are filled in by the projects module, which owns them.
-    relatedProjects: [],
+    relatedProjects,
   };
 }
 
