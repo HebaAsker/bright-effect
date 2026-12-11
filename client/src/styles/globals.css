@@ -1,0 +1,116 @@
+/* Neutral scaffold only. No brand colors, no logo, no typography decisions:
+   the visual identity comes from the design handoff and replaces this file. */
+:root {
+  color-scheme: light dark;
+  --scaffold-border: color-mix(in srgb, currentColor 18%, transparent);
+  --scaffold-muted: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Tahoma,
+    sans-serif;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--scaffold-border);
+}
+
+.site-header .inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.nav-links a.active {
+  border-bottom-color: currentColor;
+}
+
+.site-footer {
+  border-top: 1px solid var(--scaffold-border);
+  color: var(--scaffold-muted);
+  font-size: 0.85rem;
+}
+
+.site-footer .inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.placeholder {
+  border: 1px dashed var(--scaffold-border);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.muted {
+  color: var(--scaffold-muted);
+}
+
+.language-button {
+  background: none;
+  border: 1px solid var(--scaffold-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: inherit;
+}
+
+.status-line {
+  font-size: 0.9rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.status-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}

@@ -1,0 +1,38 @@
+{
+  "app": {
+    "name": "Bright Effect"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Work",
+    "contact": "Contact"
+  },
+  "common": {
+    "language": "العربية",
+    "loading": "Loading",
+    "placeholderTitle": "This page is under construction",
+    "placeholderBody": "The structure is in place. Content and design arrive in the next phases."
+  },
+  "home": {
+    "title": "Bright Effect",
+    "subtitle": "Advertising and creative agency website, with a content management dashboard.",
+    "apiStatus": "API status"
+  },
+  "health": {
+    "ok": "Reachable",
+    "degraded": "Reachable, database unavailable",
+    "error": "The API could not be reached"
+  },
+  "admin": {
+    "login": "Admin sign in",
+    "dashboard": "Dashboard",
+    "notice": "Sign in and content management start in phases 4 and 5."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The link you opened does not exist.",
+    "back": "Back to home"
+  }
+}
