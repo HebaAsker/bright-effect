@@ -8,6 +8,8 @@ import { requestContext } from './common/middleware/requestContext';
 import { notFound } from './common/middleware/notFound';
 import { errorHandler } from './common/errors/errorHandler';
 import { apiRouter } from './routes';
+// Side effect: every module registers its reference guards before serving.
+import './common/db/referenceChecks';
 
 export const API_PREFIX = '/api/v1';
 
