@@ -155,6 +155,7 @@ These are implementation choices inside the brief's constraints. They are record
 | B15 | Express 5, with 4.x as a documented fallback                                                      | current stable line; the fallback is recorded rather than silently downgraded                                                                |
 | B16 | No rich text editor chosen yet                                                                    | it is a Phase 5 dependency; choosing it now without the editing requirements would be premature                                              |
 | B17 | No email sending in the first release                                                             | nothing in the brief requires it; see A12                                                                                                    |
+| B18 | The contact form is text only: no file upload, and `POST /inquiries/attachment` was removed       | Heba's decision (December 2026). An anonymous upload would have been a second public write, which contradicts the architecture's "the inquiry POST is the only public write", and it opens a file-hosting surface nobody asked for. The inquiry `attachment` field was dropped with it, so no record can point at an upload that no longer exists. |
 
 ---
 

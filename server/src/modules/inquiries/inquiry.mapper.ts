@@ -29,11 +29,9 @@ export function toAdminInquiryListItem(
 export function toAdminInquiryDetail(
   inquiry: InquiryDocument,
   service: ServiceRef | null,
-  attachment: { id: string; url: string } | null,
 ): InquiryAdminDetail {
   return {
     ...toAdminInquiryListItem(inquiry, service),
-    attachment,
     notes: inquiry.notes.map((note) => ({
       id: note._id ? String(note._id) : '',
       body: note.body,

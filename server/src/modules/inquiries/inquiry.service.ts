@@ -4,7 +4,6 @@ import { AppError } from '../../common/errors/AppError';
 import { env } from '../../config/env';
 import { buildPaginationMeta, toSkip } from '../../common/utils/pagination';
 import { Service } from '../services/service.model';
-import { listMediaSummaries } from '../media/media.service';
 import { WebsiteSettings } from '../settings/settings.model';
 import { buildWhatsappUrl } from '../settings/settings.mapper';
 import { Inquiry, type InquiryDocument, type InquiryStatus } from './inquiry.model';
@@ -143,16 +142,10 @@ export async function getInquiry(id: string): Promise<InquiryAdminDetail> {
   if (!inquiry) throw AppError.notFound('This inquiry no longer exists');
 
   const services = inquiry.service ? await serviceRefs([inquiry.service.toString()]) : new Map();
-  const attachment = inquiry.attachment
-    ? (await listMediaSummaries([inquiry.attachment.toString()])).get(
-        inquiry.attachment.toString(),
-      ) ?? null
-    : null;
 
   return toAdminInquiryDetail(
     inquiry,
     inquiry.service ? services.get(inquiry.service.toString()) ?? null : null,
-    attachment ? { id: attachment.id, url: attachment.url } : null,
   );
 }
 

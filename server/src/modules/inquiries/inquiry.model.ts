@@ -24,7 +24,6 @@ export interface InquiryDocument extends Document<Types.ObjectId> {
   email: string | null;
   service: Types.ObjectId | null;
   message: string;
-  attachment: Types.ObjectId | null;
   status: InquiryStatus;
   notes: InquiryNote[];
   source: InquirySource;
@@ -51,7 +50,6 @@ const inquirySchema = new Schema<InquiryDocument>(
     email: { type: String, default: null, lowercase: true, trim: true, maxlength: 160 },
     service: { type: Schema.Types.ObjectId, ref: 'Service', default: null },
     message: { type: String, required: true, trim: true, minlength: 10, maxlength: 3000 },
-    attachment: { type: Schema.Types.ObjectId, ref: 'Media', default: null },
     status: { type: String, enum: inquiryStatuses, default: 'new', required: true },
     notes: { type: [inquiryNoteSchema], default: [] },
     source: { type: String, enum: inquirySources, default: 'contact_page' },

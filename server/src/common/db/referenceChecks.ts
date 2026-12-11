@@ -3,6 +3,8 @@ import { Service } from '../../modules/services/service.model';
 import { Project } from '../../modules/projects/project.model';
 import { WebsiteSettings } from '../../modules/settings/settings.model';
 import { Inquiry } from '../../modules/inquiries/inquiry.model';
+import { Testimonial } from '../../modules/testimonials/testimonial.model';
+import { Client } from '../../modules/clients/client.model';
 import { registerReferenceCheck } from './referenceRegistry';
 
 /**
@@ -174,13 +176,39 @@ registerReferenceCheck({
 
 registerReferenceCheck({
   targetModel: 'Media',
-  sourceModel: 'Inquiry',
-  field: 'attachment',
+  sourceModel: 'Testimonial',
+  field: 'avatar',
   find: async (mediaId) => {
-    const documents = await Inquiry.find({ attachment: mediaId }).select('fullName').lean();
+    const documents = await Testimonial.find({ avatar: mediaId }).select('authorName').lean();
     return documents.map((document) => ({
       documentId: String(document._id),
-      label: `Inquiry from ${document.fullName}`,
+      label: document.authorName?.ar || document.authorName?.en || 'Testimonial',
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Media',
+  sourceModel: 'Client',
+  field: 'logo',
+  find: async (mediaId) => {
+    const documents = await Client.find({ logo: mediaId }).select('name').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.name?.ar || document.name?.en || 'Client',
+    }));
+  },
+});
+
+registerReferenceCheck({
+  targetModel: 'Client',
+  sourceModel: 'Project',
+  field: 'client',
+  find: async (clientId) => {
+    const documents = await Project.find({ client: clientId }).select('title slug').lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: document.title?.ar || document.title?.en || document.slug,
     }));
   },
 });

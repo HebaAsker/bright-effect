@@ -242,13 +242,12 @@ Request:
   "email": "m@example.com",
   "serviceSlug": "visual-identity",
   "message": "أحتاج هوية بصرية لمطعم جديد",
-  "attachmentMediaId": "65f...",
   "source": "contact_page",
   "locale": "ar"
 }
 ```
 
-Validation: `fullName` 2 to 120, `phone` 7 to 30 with digits and optional `+`, `email` optional valid, `message` 10 to 3000, `serviceSlug` optional and must be an active service, `attachmentMediaId` optional and must be a media record uploaded in the last hour by an anonymous upload.
+Validation: `fullName` 2 to 120, `phone` 7 to 30 with digits and optional `+`, `email` optional valid, `message` 10 to 3000, `serviceSlug` optional and must be an active service. The form carries no file upload: it is text only, as recorded in `DECISIONS.md` (B18).
 
 Response `201`:
 
@@ -263,8 +262,6 @@ Response `201`:
 ```
 
 `whatsappUrl` carries a prefilled message built from the inquiry. The client opens it only when the visitor taps the WhatsApp button. Nothing is sent automatically, as the brief requires.
-
-Anonymous attachment upload for the form: `POST /inquiries/attachment` (multipart, single image, 5 MB, same rate limit). It stores a `Media` record with `folder: "inquiries"` and returns `{ mediaId, url }`. Records older than 24 hours with no inquiry are cleaned up later; the cleanup is listed in Phase 8.
 
 ### 2.9 Sitemap entries
 

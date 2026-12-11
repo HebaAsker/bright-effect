@@ -15,7 +15,6 @@ export interface InquiryAdminListItem {
 }
 
 export interface InquiryAdminDetail extends InquiryAdminListItem {
-  attachment: { id: string; url: string } | null;
   notes: Array<{ id: string; body: string; authorId: string; createdAt: string }>;
   updatedAt: string;
 }
