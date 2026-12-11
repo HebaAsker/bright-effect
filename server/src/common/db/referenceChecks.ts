@@ -1,6 +1,7 @@
 import { Category } from '../../modules/categories/category.model';
 import { Service } from '../../modules/services/service.model';
 import { Project } from '../../modules/projects/project.model';
+import { WebsiteSettings } from '../../modules/settings/settings.model';
 import { registerReferenceCheck } from './referenceRegistry';
 
 /**
@@ -121,6 +122,38 @@ registerReferenceCheck({
     return documents.map((document) => ({
       documentId: String(document._id),
       label: document.title?.ar || document.title?.en || document.slug,
+    }));
+  },
+});
+
+// Settings hold the logo, the dark logo, the favicon and the default share
+// image, so each of those fields guards its own image.
+for (const field of ['logo', 'logoDark', 'favicon'] as const) {
+  registerReferenceCheck({
+    targetModel: 'Media',
+    sourceModel: 'WebsiteSettings',
+    field,
+    find: async (mediaId) => {
+      const documents = await WebsiteSettings.find({ [field]: mediaId }).select('key').lean();
+      return documents.map((document) => ({
+        documentId: String(document._id),
+        label: `Website settings (${field})`,
+      }));
+    },
+  });
+}
+
+registerReferenceCheck({
+  targetModel: 'Media',
+  sourceModel: 'WebsiteSettings',
+  field: 'seoDefaults.ogImage',
+  find: async (mediaId) => {
+    const documents = await WebsiteSettings.find({ 'seoDefaults.ogImage': mediaId })
+      .select('key')
+      .lean();
+    return documents.map((document) => ({
+      documentId: String(document._id),
+      label: 'Website settings (default share image)',
     }));
   },
 });
