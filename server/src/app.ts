@@ -1,0 +1,34 @@
+import express, { type Express } from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import { corsOptions } from './config/cors';
+import { globalRateLimiter } from './config/rateLimit';
+import { requestContext } from './common/middleware/requestContext';
+import { notFound } from './common/middleware/notFound';
+import { errorHandler } from './common/errors/errorHandler';
+import { apiRouter } from './routes';
+
+export const API_PREFIX = '/api/v1';
+
+export function createApp(): Express {
+  const app = express();
+
+  app.disable('x-powered-by');
+  app.use(helmet());
+  // Context first: every later middleware, including the CORS guard and the
+  // error handler, expects a request id and a request scoped logger.
+  app.use(requestContext);
+  app.use(cors(corsOptions));
+  app.use(express.json({ limit: '1mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+  app.use(cookieParser());
+  app.use(globalRateLimiter);
+
+  app.use(API_PREFIX, apiRouter);
+
+  app.use(notFound);
+  app.use(errorHandler);
+
+  return app;
+}
