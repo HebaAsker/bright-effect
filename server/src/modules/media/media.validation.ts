@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import { DEFAULT_LIMIT, MAX_LIMIT } from '../../common/utils/pagination';
 import { objectIdSchema } from '../../common/validation/objectId';
+import {
+  optionalLocalizedStringInput,
+  optionalLocalizedTextInput,
+} from '../../common/validation/localized';
 
 export const listMediaQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -27,20 +31,10 @@ export const uploadMediaBodySchema = z.object({
     }),
 });
 
-const localizedString = z.object({
-  ar: z.string().trim().max(200).default(''),
-  en: z.string().trim().max(200).default(''),
-});
-
-const localizedText = z.object({
-  ar: z.string().trim().max(4000).default(''),
-  en: z.string().trim().max(4000).default(''),
-});
-
 export const updateMediaSchema = z
   .object({
-    alt: localizedString.optional(),
-    caption: localizedText.optional(),
+    alt: optionalLocalizedStringInput.optional(),
+    caption: optionalLocalizedTextInput.optional(),
     tags: z.array(z.string().trim().max(60)).max(20).optional(),
   })
   .refine((value) => Object.keys(value).length > 0, 'Provide at least one field to update');

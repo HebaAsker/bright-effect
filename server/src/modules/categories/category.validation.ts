@@ -1,16 +1,10 @@
 import { z } from 'zod';
 import { DEFAULT_LIMIT, MAX_LIMIT } from '../../common/utils/pagination';
 import { objectIdSchema } from '../../common/validation/objectId';
-
-const localizedString = z.object({
-  ar: z.string().trim().min(1, 'Arabic text is required').max(200),
-  en: z.string().trim().min(1, 'English text is required').max(200),
-});
-
-const localizedText = z.object({
-  ar: z.string().trim().max(4000).default(''),
-  en: z.string().trim().max(4000).default(''),
-});
+import {
+  localizedStringInput,
+  optionalLocalizedTextInput,
+} from '../../common/validation/localized';
 
 export { objectIdSchema };
 
@@ -30,9 +24,9 @@ export const adminListCategoriesQuerySchema = z.object({
 });
 
 export const createCategorySchema = z.object({
-  name: localizedString,
+  name: localizedStringInput,
   slug: z.string().trim().max(140).optional(),
-  description: localizedText.optional(),
+  description: optionalLocalizedTextInput.optional(),
   imageId: objectIdSchema.nullable().optional(),
   order: z.coerce.number().int().min(0).default(0),
   isActive: z.boolean().default(true),
