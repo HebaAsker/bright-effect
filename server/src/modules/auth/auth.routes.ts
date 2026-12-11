@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { env } from '../../config/env';
 import { authenticate } from '../../common/middleware/authenticate';
 import { requireCsrf } from '../../common/middleware/csrf';
@@ -17,7 +17,7 @@ const loginLimiter = rateLimit({
       typeof request.body === 'object' && request.body !== null && 'email' in request.body
         ? String((request.body as { email?: unknown }).email ?? '')
         : '';
-    return `${request.ip ?? 'unknown'}:${email.toLowerCase()}`;
+    return `${ipKeyGenerator(request.ip ?? '')}:${email.toLowerCase()}`;
   },
   handler: (request, response) => {
     response.status(429).json({
@@ -36,6 +36,7 @@ const refreshLimiter = rateLimit({
   limit: 30,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
+  keyGenerator: (request) => ipKeyGenerator(request.ip ?? ''),
 });
 
 export const authRouter: Router = Router();
