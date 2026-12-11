@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import { corsOptions } from './config/cors';
 import { globalRateLimiter } from './config/rateLimit';
 import { requestContext } from './common/middleware/requestContext';
+import { sanitizeRequest } from './common/middleware/sanitize';
 import { notFound } from './common/middleware/notFound';
 import { errorHandler } from './common/errors/errorHandler';
 import { apiRouter } from './routes';
@@ -25,6 +26,8 @@ export function createApp(): Express {
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: true, limit: '1mb' }));
   app.use(cookieParser());
+  // Strip Mongo operator keys before any route reads the body or query.
+  app.use(sanitizeRequest);
   app.use(globalRateLimiter);
 
   app.use(API_PREFIX, apiRouter);
