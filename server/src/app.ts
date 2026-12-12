@@ -18,7 +18,10 @@ export function createApp(): Express {
   const app = express();
 
   app.disable('x-powered-by');
-  app.use(helmet());
+  // Uploaded images are served by the API and embedded by the client, which is
+  // a different origin in development, so they must be readable cross-origin.
+  // Everything else keeps the default same-origin policy.
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   // Context first: every later middleware, including the CORS guard and the
   // error handler, expects a request id and a request scoped logger.
   app.use(requestContext);

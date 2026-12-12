@@ -24,6 +24,15 @@ export interface ApiFailure {
 
 export type ApiResponse<T> = ApiSuccess<T> | ApiFailure;
 
+/** Field paths to messages, keyed the way the server keys Zod issues. */
+export type FieldErrors = Record<string, string[]>;
+
+/** `details` of a VALIDATION_ERROR, as the server formats it. */
+export interface ValidationDetails {
+  fieldErrors?: FieldErrors;
+  [key: string]: unknown;
+}
+
 export interface HealthStatus {
   status: 'ok' | 'degraded';
   database: 'connected' | 'disconnected';

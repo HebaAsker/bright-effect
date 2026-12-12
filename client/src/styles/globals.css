@@ -1,34 +1,59 @@
-/* Neutral scaffold only. No brand colors, no logo, no typography decisions:
-   the visual identity comes from the design handoff and replaces this file. */
+@import 'tailwindcss';
+
+/* Neutral foundation for the admin surface. No brand colour, logo or typeface
+   is decided here: the public design arrives from Heba in Phase 6 and replaces
+   this file. Tailwind is used by the dashboard only, never by public pages. */
+
+@theme {
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+
+  /* Arabic reads better a touch larger at the same size. */
+  html[lang='ar'] body {
+    line-height: 1.7;
+  }
+
+  /* Links inherit their colour so the dashboard can set it per element.
+     Inside the base layer on purpose: an unlayered rule would beat every
+     Tailwind text colour utility. */
+  a {
+    color: inherit;
+  }
+}
+
+/* Scaffold kept for the public placeholder pages that Phase 6 replaces. */
 :root {
-  color-scheme: light dark;
   --scaffold-border: color-mix(in srgb, currentColor 18%, transparent);
   --scaffold-muted: color-mix(in srgb, currentColor 62%, transparent);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Tahoma,
-    sans-serif;
-  line-height: 1.65;
-}
-
-a {
-  color: inherit;
 }
 
 .page {
   max-width: 60rem;
   margin: 0 auto;
   padding: 2rem 1.5rem 4rem;
+}
+
+.page h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.page h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
 }
 
 .site-header {
