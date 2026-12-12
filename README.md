@@ -2,7 +2,7 @@
 
 Bilingual (Arabic / English) website and content management system for Bright Effect, an advertising and creative agency. MERN stack with TypeScript: MongoDB, Express, React, Node.js.
 
-**Current status: Phase 4, backend complete.** The API covers the whole content model the brief describes: authentication, media, categories, services, projects, settings, inquiries, testimonials, clients, the home and about page content, dashboard statistics, and the data a sitemap needs. The React application is still a shell: routing, layouts, localization and an API client, with placeholder pages that call the health endpoint only. The design comes from Heba, so no visual work is in the repository yet, and the code lives on GitHub: there is no deployed site.
+**Current status: Phase 5, admin dashboard complete.** The API covers the whole content model the brief describes, and the React application now has a working dashboard: sign-in, statistics, projects, services, categories, page content, the media library, inquiries and contact settings. Every screen reads and writes the real API; nothing is mocked. The public site is still a placeholder set of routes, because the design comes from Heba and no brand decision is in the repository yet. There is no deployed site.
 
 ## Requirements
 
@@ -137,8 +137,8 @@ What is inside each side, and why, is in [`docs/ARCHITECTURE.md`](docs/ARCHITECT
 ## What is not built yet
 
 - **The public site.** The React app has the route tree, layouts, Arabic and English resources, and an API client, but the pages are placeholders. They do not read projects, services or page content yet.
-- **The admin dashboard.** Only the sign-in page and an empty dashboard route exist. Nothing in the UI creates or edits content, even though the API for it is in place.
-- **The design.** Heba is producing it and will send a link. No colors, typography, logo or layout decisions are in the repository, and `client/src/styles/globals.css` is a neutral scaffold that the design replaces.
+- **Testimonials and clients screens.** The API exists, but Phase 5 covers the screens the brief lists, so these two are not in the dashboard yet.
+- **The design.** Heba is producing it and will send a link. No brand colors, typography or logo are in the repository. The dashboard uses Tailwind with a deliberately neutral palette; the public design replaces the public side of `client/src/styles/globals.css`.
 - **Deployment.** No hosting provider is chosen and no environment is live. Every environment specific value is a variable, so the API and the client build can move without code changes.
 - **Email.** Nothing sends mail, including inquiry notifications. An inquiry is read in the dashboard.
 - **The test suite**, as described under Verification.
@@ -146,7 +146,7 @@ What is inside each side, and why, is in [`docs/ARCHITECTURE.md`](docs/ARCHITECT
 ## Notes on this phase
 
 - No brand colors, logo, or typography decisions are in the repository. `client/src/styles/globals.css` is a neutral scaffold that the design handoff replaces.
-- Tailwind CSS and shadcn/ui are part of the planned stack but are installed with the design handoff, so no styling system is chosen before the design exists.
+- Tailwind CSS is installed for the dashboard only, as the brief allows. shadcn/ui is not used: the dashboard's primitives are small local components, so no generated UI code sits in the repository before the design exists.
 - The contact form is text only, with no file upload, as recorded in `docs/DECISIONS.md` (B18).
 - No hosting provider is assumed. Every environment-specific value is a variable.
 
