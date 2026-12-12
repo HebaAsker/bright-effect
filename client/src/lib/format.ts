@@ -23,7 +23,8 @@ export function formatBytes(bytes: number): string {
   const units = ['B', 'KB', 'MB', 'GB'];
   const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
   const value = bytes / 1024 ** exponent;
-  return `${value.toFixed(exponent === 0 ? 0 : 1)} ${units[exponent]}`;
+  // Isolated so "28.9 KB" keeps its order inside a right-to-left sentence.
+  return `\u2066${value.toFixed(exponent === 0 ? 0 : 1)} ${units[exponent]}\u2069`;
 }
 
 /** Turns a title into the slug shape the server would generate. */
